@@ -70,7 +70,7 @@ print("Find Second Largest")
 def findSecondLargest(): #sort the array and display the second value from last
     arr = [3,4,1,5,2,90,12,34,21]
     print("original Array",arr)
-    sortedArr = sorted(arr);
+    sortedArr = sorted(arr); # it does not affedt the original array, only return the value , but .sort() change the original array
     print("Sorted Array : ",sortedArr)
     print("Second Largest :",sortedArr[-2])    
     
@@ -109,3 +109,102 @@ colCount = len(matrix[0]) # output is 3 ,because there are three element[1,2,3] 
 
 print("Row Count : ",rowCount);
 print("Column Count : ",colCount);
+
+#inbuilt methods of sorting difference
+print("Difference between sorted() and .sort()")
+un_sort = [5,2,7,3,8,1]
+print(sorted(un_sort)) # it will not affect the original array  ,it will only return the sprted array
+print(un_sort)
+
+un_sort.sort() # it affect the original array for sorting
+print(un_sort)
+
+
+
+# Bubble sort
+print("Bubble Sort");
+un_sort = [5,2,7,3,8,1]
+for i in range(len(un_sort)):
+    for j in range(len(un_sort)-i-1):
+        if un_sort[j]>un_sort[j+1]:
+            un_sort[j],un_sort[j+1]=un_sort[j+1],un_sort[j]
+print(un_sort)
+            
+            
+# Frequency Counter
+
+def frequencyCounter():
+    arr = [11, 2, 3, 3, 3, 1, 4, 5, 5, 6]
+
+    visited = []
+
+    for i in range(len(arr)):
+
+        if arr[i] in visited:
+            continue
+
+        count = 0
+
+        for j in range(len(arr)):
+            if arr[i] == arr[j]:
+                count += 1
+
+        print(arr[i], "->", count)
+
+        visited.append(arr[i])
+
+
+frequencyCounter()
+
+
+
+#frequency count using dictionary
+
+def frequencyCounterUsingDictionary():
+    freq={}# dict
+    for e in arr:
+        freq[e] = freq.get(e,0)+1
+    
+    print(freq)
+        
+frequencyCounterUsingDictionary();
+
+
+#twosum
+print("Two sum");
+
+def twoSum():
+    arr=[1,2,3,4,5,6]
+    target = 6
+    arr.sort()
+    left = 0;
+    right = len(arr)-1;
+    while left < right:
+       t_sum = arr[left]+arr[right]
+       if t_sum == target:
+           print(left,right)
+           break
+       elif t_sum<target:
+            left +=1
+       else:
+            right -=1
+   
+twoSum()        
+            
+#Sliding window Technique
+print("***** Sliding Window Technique *****")
+def max_k_consecutive():
+    arr=[2,3,1,4,5,6,3,1]
+    k=3;
+    total = sum(arr[:k])
+    maximum = total
+    for i in range(k,len(arr)):
+        total = total - arr[i-k] + arr[i]
+        if maximum <total:
+            maximum = total
+    print(maximum)
+    
+max_k_consecutive();
+
+
+            
